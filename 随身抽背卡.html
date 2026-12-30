@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>随身抽背卡</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f1e9;color:#233b35;font:15px/1.65 "Microsoft YaHei",sans-serif;margin:0}main{max-width:900px;margin:auto;padding:24px 16px}header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}b{font-size:20px}article{background:#fffdf7;border-radius:20px;padding:21px;margin:14px 0}button,select,input,textarea{font:inherit;border-radius:10px;border:1px solid #cfdcd0;padding:9px 14px;background:white;color:inherit;max-width:100%}button,summary{cursor:pointer}button:hover{border-color:#24644d}.go{background:#215746;color:white}.again{background:#ffdfd2;color:#853514;border-color:transparent}small{color:#586e63}#face{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:300px;border:1px solid #cfd6c9;box-shadow:0 7px 0 #e2dfd4,0 12px 0 #ebe6d9;margin:20px 0 27px;cursor:pointer;text-align:center;padding:30px;background:repeating-linear-gradient(white,white 34px,#edf1ec 35px)}#question,#answer{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:23px;font-weight:bold}#answer{font-size:20px;color:#236951;border-top:1px dashed #bbb;padding-top:14px;margin-top:14px}#control{justify-content:center}textarea{display:block;width:100%;min-height:185px;margin:12px 0}#bar{height:7px;background:#d8ddd1;border-radius:6px;overflow:hidden;margin-top:16px}#progress{height:100%;background:#3f805a}summary{font-weight:bold}#notice{color:#994022}#cards{display:none} @media print{main{display:none}#cards{display:grid;grid-template-columns:1fr 1fr}#cards div{padding:16px;border:1px dashed #777;break-inside:avoid;white-space:pre-wrap;overflow-wrap:anywhere}body{background:white}}
+:root{
+ color-scheme:light dark;
+ --bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--sub:#606067;--blue:#0066cc;--onBlue:#fff;
+ --fill:#ededf1;--line:#dcdce1;--soft:#e8f2ff;--good:#116638;--yes:#e0f5e9;--bad:#ac3025;--no:#ffedeb;
+ --glass:#ffffffd9;--shadow:0 2px 5px #16172305,0 8px 30px #17203506;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+ --paper:var(--bg);--ink:var(--blue);--softTitle:#1d1d1f
+}
+@media(prefers-color-scheme:dark){:root{
+ --bg:#101012;--card:#1c1c1e;--fg:#f5f5f7;--sub:#b6b6bf;--blue:#73baff;--onBlue:#061b30;
+ --fill:#303034;--line:#424247;--soft:#183553;--good:#7be39c;--yes:#103722;--bad:#ffa699;--no:#492120;--glass:#232327eb;--shadow:none
+}}
+body{font:1rem/1.6 var(--font);background:var(--bg);color:var(--fg)}
+article,.hero{border-radius:24px;background:var(--card);color:var(--fg);border:0;box-shadow:var(--shadow)}
+header b,h1{letter-spacing:-.035em;font-size:1.45rem}
+h2{font-size:1.18rem}
+small,footer,.empty,.hero small,#which{color:var(--sub)}
+button,input,textarea,select,a,summary{font:inherit;min-height:44px;min-width:44px;border-radius:13px;color:var(--fg);background:var(--fill);border:1px solid transparent}
+button,a{border-radius:32px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;font-size:.9375rem;padding:9px 16px}
+a,.soft{color:var(--blue)!important;background:none}summary{background:none;padding:8px 0}
+input,select,textarea{border-color:var(--line);width:auto}
+textarea{width:100%;font: .98rem/1.6 ui-monospace,Consolas,monospace}
+.go{background:var(--blue);color:var(--onBlue)}.active,.tiny,.badge{color:var(--blue);background:var(--soft);border:0}
+.tiny{padding:9px 12px;font-size:.875rem}.again{background:var(--no);color:var(--bad)}
+:focus-visible{outline:3px solid var(--blue)!important;outline-offset:3px}
+button:active{transform:scale(.97)}button:hover{border-color:var(--blue)}
+#face{background:var(--card);box-shadow:0 7px 0 -2px var(--line),0 14px 0 -4px var(--fill);border:none;border-radius:26px}
+#answer,#view b{color:var(--blue)}#bar,.bar i{background:var(--line)}.bar .lit,#progress{background:var(--blue)}
+#question{font-size:1.65rem;letter-spacing:-.025em}
+#notice,#feedback,#warn{color:var(--bad)}
+.hero{padding:30px}.hero h1{font-size:1.9rem;line-height:1.25;margin:12px 0}.hero svg{stroke:var(--blue)}.hero svg g{fill:var(--blue);stroke:var(--soft)}
+.hint{background:var(--soft);border:none;color:var(--fg);border-radius:14px;padding:15px}.code{background:#16191e;color:#d8f4e6}
+.line{border-color:var(--line)}.line:before{background:var(--blue)}
+.inner{background:var(--card)}.dial{background:conic-gradient(var(--blue) var(--p,0%),var(--fill) 0)}
+.garden{color:#16382f;border:0}.caption,.pill{background:#fff;color:#16382f;border-radius:16px}.caption{padding:4px 10px}
+.entry{border-color:var(--line)}.presets{flex-wrap:wrap}.pill{white-space:normal;width:max-content;text-align:center}
+@media(max-width:740px){main{padding:16px 14px 50px}.hero{padding:20px}.hero svg{opacity:.09}.hero div{max-width:none}.hero h1{font-size:1.55rem}button,a{font-size:.93rem;padding:9px 12px}.caption b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active,button:hover{transform:none}}
+@media(prefers-contrast:more){:root{--sub:var(--fg);--line:var(--fg)}button{border:1px solid currentColor}}
+@media print{body{background:white;color:black}}
+[hidden]{display:none!important}
+::placeholder{color:var(--sub);opacity:1}
+.active{box-shadow:inset 0 0 0 2px var(--blue)}
+</style>
+<main><header><b>南林 · 随身抽背卡</b><select id="deck" aria-label="选择卡组"></select></header>
+<div class="row"><button id="all" class="go">随机抽背</button><button id="hard">重练没记住的</button><button id="paper">打印对折卡</button></div>
+<div style="margin-top:12px"><small>化工大一　/　切换右上角卡组，试试手机电池、半导体或 Git</small></div><div id="bar"><div id="progress"></div></div><header><small id="stats"></small><small id="count"></small></header>
+<article role="button" aria-label="翻转卡片" tabindex="0" id="face" aria-live="polite"><small id="badge"></small><div id="question"></div><div id="answer" hidden></div></article>
+<div class="row" id="control"></div>
+<article><details id="builder"><summary>用我的笔记创建卡组</summary><p>每行一张卡，问题和答案之间输入竖线 | 或按表格的两列粘贴。相同名称会提示确认替换。</p><input id="name" maxlength="36" placeholder="例如 高数第一章" aria-label="卡组名称"><textarea id="raw" aria-label="卡片内容" placeholder="水的化学式 | H₂O&#10;甲烷的化学式 | CH₄"></textarea><div class="row"><button id="build" class="go">保存并抽背</button><button id="edit">载入当前卡组</button></div></details>
+<p id="notice" role="alert"></p><div class="row"><button id="download">导出本组笔记</button><small>离线保存 · 空格翻面，1 没记住，2 记住了</small></div></article></main><div id="cards"></div>
+<script>
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,key='njfu-quickcards'
+let db={i:0,sets:[{name:'化工基础 · 示例',rows:[['物质的量浓度的定义？','溶质的物质的量除以溶液总体积，c = n/V。'],['质量分数怎么计算？','溶质质量除以溶液质量。'],['1 L 等于多少 m³？','0.001 m³'],['0.2 mol 溶质配成 500 mL 溶液，浓度是多少？','0.4 mol/L'],['无反应稳态混合时，物料总衡算如何写？','总质量流入速率等于总质量流出速率。'],['摩尔质量的常用单位？','g/mol']]},{name:'Git 入门 · 示例',rows:[['查看工作区状态','git status'],['暂存 README.md','git add README.md'],['新建并切换到 lab 分支','git switch -c lab'],['切换回 main','git switch main'],['把 lab 分支合并到当前分支','git merge lab']]}]}
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+const extras=[{"code": "battery", "name": "储能 · 手机电池", "rows": [["mAh 和 Wh 分别表示什么？", "mAh 表示电荷量，Wh 表示能量。要比较能量还得看电压。"], ["5000 mAh 等于多少 Ah？", "5 Ah。毫是千分之一。"], ["标称 3.8 V、5000 mAh 的电池，能量约是多少？", "约 19 Wh。用标称电压乘以安时数估算，3.8 × 5 = 19。"], ["同样是 5000 mAh，3.8 V 和 7.6 V 谁的标称能量更大？", "7.6 V 的约为 38 Wh，是 3.8 V 的两倍。"], ["一块 20 Wh 电池，以 4 W 恒功率供电，理想情况下能用多久？", "5 小时。实际时间还会受到转换损耗与可用容量的影响。"], ["充电功率为 20 W，持续半小时，输入能量是多少？", "10 Wh。输入能量不一定全部储存进电池。"], ["什么是容量保持率？", "相同测试条件下，当前容量与初始容量的比值，通常写成百分数。"], ["一块电池初始容量 1000 mAh，循环后为 850 mAh。保持率是多少？", "85%。它损失了初始容量的 15%。"]]}, {"code": "chip", "name": "半导体 · 从硅开始", "rows": [["硅的最外层有几个电子？", "4 个。硅晶体中，每个硅原子与相邻的 4 个硅原子形成共价键。"], ["为什么硅里掺一点磷，导电性就会变化？", "磷有 5 个价电子，替代硅后有一个电子束缚较弱，室温下容易成为导电电子。"], ["磷掺杂的硅通常是哪一型？", "N 型，多数载流子是电子。"], ["硅里掺硼时，为什么会出现空穴？", "硼比硅少一个价电子，可以接受邻近电子，留下可移动的空穴。"], ["P 型材料里，哪种载流子占多数？", "空穴。P 型半导体整体通常仍是电中性的。"], ["什么是带隙？", "导带底与价带顶之间的能量差。可用电子伏特 eV 表示。"], ["光伏电池把什么能量转化成什么？", "把光能转化为电能。它负责发电，储存能量还需要储能装置。"], ["为什么要关注半导体的纯度？", "少量杂质也可能改变载流子浓度，进而影响电学性质。"]]}, {"code": "git", "name": "编程 · 第一次提交", "rows": [["git add 和 git commit 分别做什么？", "add 把选中的修改放进暂存区，commit 将暂存的内容记录为一个版本。"], ["想知道哪些文件还没有提交，用什么命令？", "git status"], ["修改文件、暂存、再修改。现在直接执行普通 git commit，会保存哪个版本？", "保存暂存时的版本。要包含后来的修改，先再次暂存。"], ["怎么查看工作区与暂存区的差异？", "git diff"], ["怎么查看已经暂存的修改？", "git diff --cached"], ["在 main 上创建并切到新分支 study 用什么命令？", "git switch -c study"], ["想把 study 的修改合入 main，当前应在哪个分支？", "先切换到 main，再运行 git merge study。"], ["commit 后会自动上传到 GitHub 吗？", "不会。提交保存在本地仓库，推送到已配置的远程仓库需要另行执行 git push。"]]}]
+for(let d of extras)if(!db.sets.some(x=>x.code===d.code))db.sets.push(d)
+function route(){
+ const i=db.sets.findIndex(x=>x.code===location.hash.slice(1))
+ if(i>=0){db.i=i;menu();save();deck().run?draw():start()}
+}
+window.addEventListener('hashchange',route)
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{put('notice','存储不可用，请导出卡组。')}}
+function deck(){return db.sets[db.i]}
+function menu(){$('deck').replaceChildren();db.sets.forEach((d,i)=>$('deck').add(new Option(d.name,i)));$('deck').selectedIndex=db.i}
+function start(hard=false){
+ let d=deck(),ids=d.rows.map((r,i)=>i).filter(i=>!hard||d.rows[i][2]===false)
+ if(!ids.length){put('notice','当前卡组没有标记为「没记住」的卡片。');return}
+ for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ d.run={ids,pos:0,good:0,flip:false};put('notice','');save();draw()
+}
+function draw(){
+ let d=deck(),{ids,pos,good,flip}=d.run,card=d.rows[ids[pos]],n=ids.length
+ $('progress').style.width=100*pos/n+'%';put('stats','本轮完成 '+pos+' / '+n);put('count','全组待重练 '+d.rows.filter(r=>r[2]===false).length+' 张')
+ put('badge',card?'第 '+(pos+1)+' 张 · '+(flip?'对照答案':'先回忆，再翻面'):'本轮结束')
+ put('question',card?card[0]:'记住了 '+good+' 张，待重练 '+(n-good)+' 张')
+ $('answer').hidden=!card||!flip;put('answer',card?.[1]||'')
+ $('control').innerHTML=!card?'<button class="go" onclick="start()">再来一轮</button>':flip?'<button class="again" onclick="mark(false)">1　没记住</button><button class="go" onclick="mark(true)">2　记住了</button>':'<button class="go" onclick="turn()">翻看答案　↵</button>'
+}
+function turn(){let r=deck().run;if(r.pos<r.ids.length){r.flip=!r.flip;save();draw()}}
+function mark(ok){let d=deck(),r=d.run;if(!r.flip||r.pos>=r.ids.length)return;d.rows[r.ids[r.pos++]][2]=ok;r.good+=Number(ok);r.flip=false;save();draw()}
+function raw(){return deck().rows.map(r=>r[0]+' | '+r[1]).join('\n')}
+$('build').onclick=()=>{
+ let name=$('name').value.trim(),rows=$('raw').value.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split(/[|｜\t]/).map(v=>v.trim()))
+ let bad=rows.findIndex(r=>r.length!==2||r.some(x=>!x))
+ if(!name||!rows.length||bad>=0)return put('notice',bad>=0?'请检查第 '+(bad+1)+' 张卡，需一问一答。':'请填写组名和卡片。')
+ let i=db.sets.findIndex(d=>d.name===name)
+ if(i>=0&&!confirm('替换同名卡组并清空该组练习记录？'))return
+ db.i=i<0?db.sets.length:i;db.sets[db.i]={name,rows,code:db.sets[db.i]?.code};menu();start();$('builder').open=false;scrollTo(0,0)
+}
+$('edit').onclick=()=>{if($('raw').value&&!confirm('用当前卡组覆盖编辑框里的内容？'))return;$('name').value=deck().name;$('raw').value=raw()}
+$('deck').onchange=e=>{db.i=+e.target.value;save();put('notice','');deck().run?draw():start()}
+$('face').onclick=turn;$('all').onclick=()=>start();$('hard').onclick=()=>start(true)
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+raw()],{type:'text/plain;charset=utf-8'}));a.download=deck().name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('paper').onclick=()=>{$('cards').replaceChildren();for(let r of deck().rows)for(let v of r.slice(0,2)){let e=document.createElement('div');e.textContent=v;$('cards').append(e)}print()}
+document.onkeydown=e=>{if(e.target.matches('textarea,input,select,summary')||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '||e.key==='Enter'&&!e.target.matches('button')){e.preventDefault();turn()}if(['1','2'].includes(e.key))mark(e.key==='2')}
+menu();deck().run?draw():start();route()
+</script></html>

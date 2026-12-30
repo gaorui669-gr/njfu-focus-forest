@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>樱花路 Git 练习场</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ec;color:#193830;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:26px 18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:23px}header b{font-size:20px}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}article,.hero{padding:23px;background:#fffefa;border-radius:20px;margin-bottom:16px;min-width:0}.hero{background:#17483d;color:white;position:relative;overflow:hidden}.hero svg{position:absolute;right:0;top:0;height:100%;opacity:.9}.hero div{position:relative;max-width:70%}.hero small{color:#c5e4cf}h1,h2,p{margin:5px 0 12px}h1{font-size:26px}h2{font-size:18px}small,footer{color:#5a7069;font-size:13px}button,input,textarea{font:inherit;padding:10px 13px;border-radius:10px;border:1px solid #cbd9d0;color:inherit;background:white;max-width:100%}button{font-weight:bold;cursor:pointer}button:hover{border-color:#347b64}.go{background:#1d654e;color:white;border:0}input{flex:1;min-width:0;font:15px/1.7 Consolas,monospace}textarea{width:100%;resize:vertical;margin:8px 0;min-height:152px;font:15px/1.6 Consolas,monospace}.tiny{padding:5px 10px;font-size:13px}.code,code{font:14px/1.65 Consolas,monospace}.code{background:#142c29;color:#d1f3df;border-radius:14px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}.badge{padding:5px 10px;background:#e2efde;border-radius:8px;font-size:13px}.hint{border-left:3px solid #df8a92;background:#fbefed;padding:10px;margin:12px 0;overflow-wrap:anywhere}.bar{display:flex;gap:5px;margin:14px 0}.bar i{flex:1;height:6px;border-radius:6px;background:#e1e8df}.bar .lit{background:#32835f}#view{overflow-wrap:anywhere;white-space:pre-wrap;padding:16px 0}#view b{font-size:20px}.line{border-left:2px solid #a4c8b8;padding:0 0 16px 18px;margin-left:6px;position:relative}.line:before{content:"";background:#35795c;border-radius:50%;width:12px;height:12px;position:absolute;left:-7px;top:7px}.line:last-child{padding-bottom:0}.line button{border:none;padding:0;text-align:left;background:transparent}summary{cursor:pointer}#cmd{margin-top:12px}#feedback{color:#9e3e26}#done{background:#e1efda;padding:16px;border-radius:14px;margin-top:12px}footer{padding:10px} @media(max-width:740px){.grid{display:block}main{padding:16px 12px}.hero div{max-width:87%}.hero svg{opacity:.28}article{padding:18px}h1{font-size:21px}}
+:root{
+ color-scheme:light dark;
+ --bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--sub:#606067;--blue:#0066cc;--onBlue:#fff;
+ --fill:#ededf1;--line:#dcdce1;--soft:#e8f2ff;--good:#116638;--yes:#e0f5e9;--bad:#ac3025;--no:#ffedeb;
+ --glass:#ffffffd9;--shadow:0 2px 5px #16172305,0 8px 30px #17203506;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+ --paper:var(--bg);--ink:var(--blue);--softTitle:#1d1d1f
+}
+@media(prefers-color-scheme:dark){:root{
+ --bg:#101012;--card:#1c1c1e;--fg:#f5f5f7;--sub:#b6b6bf;--blue:#73baff;--onBlue:#061b30;
+ --fill:#303034;--line:#424247;--soft:#183553;--good:#7be39c;--yes:#103722;--bad:#ffa699;--no:#492120;--glass:#232327eb;--shadow:none
+}}
+body{font:1rem/1.6 var(--font);background:var(--bg);color:var(--fg)}
+article,.hero{border-radius:24px;background:var(--card);color:var(--fg);border:0;box-shadow:var(--shadow)}
+header b,h1{letter-spacing:-.035em;font-size:1.45rem}
+h2{font-size:1.18rem}
+small,footer,.empty,.hero small,#which{color:var(--sub)}
+button,input,textarea,select,a,summary{font:inherit;min-height:44px;min-width:44px;border-radius:13px;color:var(--fg);background:var(--fill);border:1px solid transparent}
+button,a{border-radius:32px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;font-size:.9375rem;padding:9px 16px}
+a,.soft{color:var(--blue)!important;background:none}summary{background:none;padding:8px 0}
+input,select,textarea{border-color:var(--line);width:auto}
+textarea{width:100%;font: .98rem/1.6 ui-monospace,Consolas,monospace}
+.go{background:var(--blue);color:var(--onBlue)}.active,.tiny,.badge{color:var(--blue);background:var(--soft);border:0}
+.tiny{padding:9px 12px;font-size:.875rem}.again{background:var(--no);color:var(--bad)}
+:focus-visible{outline:3px solid var(--blue)!important;outline-offset:3px}
+button:active{transform:scale(.97)}button:hover{border-color:var(--blue)}
+#face{background:var(--card);box-shadow:0 7px 0 -2px var(--line),0 14px 0 -4px var(--fill);border:none;border-radius:26px}
+#answer,#view b{color:var(--blue)}#bar,.bar i{background:var(--line)}.bar .lit,#progress{background:var(--blue)}
+#question{font-size:1.65rem;letter-spacing:-.025em}
+#notice,#feedback,#warn{color:var(--bad)}
+.hero{padding:30px}.hero h1{font-size:1.9rem;line-height:1.25;margin:12px 0}.hero svg{stroke:var(--blue)}.hero svg g{fill:var(--blue);stroke:var(--soft)}
+.hint{background:var(--soft);border:none;color:var(--fg);border-radius:14px;padding:15px}.code{background:#16191e;color:#d8f4e6}
+.line{border-color:var(--line)}.line:before{background:var(--blue)}
+.inner{background:var(--card)}.dial{background:conic-gradient(var(--blue) var(--p,0%),var(--fill) 0)}
+.garden{color:#16382f;border:0}.caption,.pill{background:#fff;color:#16382f;border-radius:16px}.caption{padding:4px 10px}
+.entry{border-color:var(--line)}.presets{flex-wrap:wrap}.pill{white-space:normal;width:max-content;text-align:center}
+@media(max-width:740px){main{padding:16px 14px 50px}.hero{padding:20px}.hero svg{opacity:.09}.hero div{max-width:none}.hero h1{font-size:1.55rem}button,a{font-size:.93rem;padding:9px 12px}.caption b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active,button:hover{transform:none}}
+@media(prefers-contrast:more){:root{--sub:var(--fg);--line:var(--fg)}button{border:1px solid currentColor}}
+@media print{body{background:white;color:black}}
+[hidden]{display:none!important}
+::placeholder{color:var(--sub);opacity:1}
+.active{box-shadow:inset 0 0 0 2px var(--blue)}
+</style>
+<main><header><b>樱花路 Git 练习场</b><button class="tiny" id="restart">重新练习</button></header>
+<div class="hero"><svg viewBox="0 0 280 160" fill="none" stroke-width="5" stroke="#a5d696"><path d="M0 120H280M70 120Q102 120 102 83V70Q102 38 137 38H177Q217 38 217 71V85Q217 120 252 120"/><g fill="#f5afbc" stroke="#ffe2dd"><circle cx="46" cy="120" r="10"/><circle cx="144" cy="38" r="10"/><circle cx="241" cy="120" r="10"/></g></svg><div><small>南林自习计划　/　离线模拟 · <span id="topic"></span></small><h1>做一张自己的 GitHub 名片</h1>从第一次提交到合并分支，最后带走一份自己的 README.md。</div></div>
+<div class="grid"><div>
+<article><div class="row"><h2 id="title"></h2><span class="badge" id="step"></span></div><div class="bar" id="progress"></div><p id="task"></p>
+<div class="hint" id="example"></div><div id="console"><div id="out" class="code" aria-live="polite"></div><form class="row" id="cmd"><input id="line" placeholder="输入命令后按回车" autocomplete="off" aria-label="Git 模拟命令"><button class="go">运行</button></form><p id="feedback" role="status"></p><button class="tiny" id="fill">填入示例命令</button></div>
+<div id="done" hidden><h2>你已完成第一次分支合并</h2><p>现在 main 分支已包含你的名片和小项目。点下方按钮把最终版本带走。</p><button class="go" id="export">下载 README.md</button></div></article>
+<article><div class="row"><select aria-label="兴趣方向" id="change"><option value="battery">电池与储能</option><option value="chip">半导体材料</option><option value="git">编程</option></select><button id="idea" class="tiny">追加项目灵感</button></div><div class="row"><h2>README.md</h2><small id="status"></small></div><textarea id="edit" aria-label="编辑个人名片" maxlength="1800"></textarea><div class="row"><small id="editTip"></small><button id="apply" class="go">保存修改</button></div></article></div>
+<div><article><div class="row"><h2>项目预览</h2><span class="badge" id="branch"></span></div><div class="row"><button class="tiny" id="working">工作区</button><button class="tiny" id="stage">暂存区</button><button class="tiny" id="head">最新提交</button></div><small id="which"></small><div id="view"></div></article>
+<article><h2>提交记录</h2><div id="history"></div></article>
+<article><h2>以后真正用得上的三件事</h2><details open><summary>暂存是做什么的？</summary><p>选定下一次提交要包含的修改。暂存后又改了文件，想一起提交就要再执行一次 git add。</p></details><details><summary>Git 和 GitHub 怎么分工？</summary><p>Git 管理版本记录，GitHub 可以托管仓库、协作和评审修改。这里完成的是本地流程模拟，未连接账号。</p></details><details><summary>怎么用自己的名片？</summary><p>先检查隐私和文字。在 GitHub 创建与你用户名同名的公开仓库，把下载的 README.md 放在根目录并提交。公开前删掉不希望展示的信息。</p></details></article></div></div>
+<footer id="storage">固定步骤模拟器 · 输入只在本页处理，不执行系统命令。请勿填写学号、电话和密钥。进度保存在本机浏览器。</footer></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,key='njfu-git-lab-1'
+const interests={battery:['电池与储能','写一个手机电池能量计算器，输入标称电压与容量，估算 Wh。'],chip:['半导体材料','做一张硅、磷、硼的对照表，解释 N 型和 P 型半导体的区别。'],git:['编程','给抽背卡加一个按错题次数排序的功能。']}
+const track=Object.hasOwn(interests,location.hash.slice(1))?location.hash.slice(1):'battery'
+const steps=[
+['创建仓库','在这个模拟文件夹里初始化 Git，指定默认分支为 main。','git init -b main'],
+['写下你是谁','在下方编辑框写一段介绍，可以用昵称。点「保存修改」生成你的第一个文件。',''],
+['看看有什么变化','检查文件状态。刚新建的 README.md 还没有被 Git 跟踪。','git status'],
+['把名片放进暂存区','选择 README.md 作为下一次提交的内容。右侧可以比较三个版本。','git add README.md'],
+['第一次提交','用一句话描述这次修改，把暂存的内容保存成一个版本。','git commit -m "添加个人介绍"'],
+['开一条新分支','试着在 projects 分支写项目介绍。main 暂时保持原样。','git switch -c projects'],
+['加上你的第一个项目','在编辑框里补充你想做的项目，或写一个小目标。点「保存修改」。',''],
+['暂存这次修改','把刚写的项目放进暂存区。切换到最新提交看看差异。','git add README.md'],
+['保存项目版本','在 projects 分支提交项目介绍。','git commit -m "添加项目计划"'],
+['切回主分支','观察工作区内容。切回 main 后，项目介绍应该暂时消失。','git switch main'],
+['合并分支','把 projects 分支的修改合并回 main。这里主分支没有新提交，Git 可以直接快进。','git merge projects']]
+function fresh(){return {track,i:0,branch:'未初始化',work:'',index:'',main:'',projects:'',out:['$ 欢迎进入离线练习场'],draft:'',commits:[]}}
+let s=fresh()
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+if(Object.hasOwn(interests,location.hash.slice(1)))s.track=track;put('topic',interests[s.track||'battery'][0])
+$('change').value=s.track||'battery'
+$('change').onchange=()=>{s.track=$('change').value;put('topic',interests[s.track][0]);save();draw()}
+$('idea').onclick=()=>{let txt=interests[s.track||'battery'][1];if(!s.draft.includes(txt)){s.draft+='\n\n'+txt;save();draw()}}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{put('storage','浏览器无法保存，关闭前请复制内容。')}}
+function preview(label,v){put('which',label);$('view').replaceChildren();for(let line of (v||'暂无内容').split('\n')){let e=document.createElement(line.startsWith('# ')?'b':'div');e.textContent=line.replace(/^#+ /,'')||' ';$('view').append(e)}}
+function draw(){
+ $('idea').hidden=s.i!==6;const [title,task,example]=steps[s.i]||['名片完成','两个分支现在指向同一个版本。可以点击提交记录，查看每一次修改。','']
+ put('title',title);put('step',Math.min(steps.length,s.i+1)+' / '+steps.length)
+ $('progress').innerHTML=steps.map((_,i)=>'<i class="'+(s.i>i?'lit':'')+'"></i>').join('')
+ put('branch',s.branch);put('task',task);put('example',example?'试试　'+example:'这一步在下方编辑框完成。')
+ $('example').hidden=s.i===11;$('console').hidden=!example;$('done').hidden=s.i!==11
+ $('edit').readOnly=!([1,6].includes(s.i));$('apply').hidden=$('edit').readOnly
+ $('edit').value=$('edit').readOnly?s.work:s.draft
+ put('editTip',$('edit').readOnly?'跟着上方步骤解锁编辑':'可以修改示例，再保存')
+ put('status',s.work!==s.index?(s.main?'已修改':'未跟踪'):s.index!==(s[s.branch]||'')?'已暂存':s.work?'工作区干净':'尚无文件')
+ put('out',s.out.join('\n'));$('out').scrollTop=$('out').scrollHeight;put('feedback','');$('line').value=''
+ $('history').replaceChildren();if(!s.commits.length)put('history','完成第一次提交后，这里会出现版本记录。')
+ s.commits.slice().reverse().forEach((x,j)=>{let d=document.createElement('div');d.className='line';let b=document.createElement('button');b.textContent=x.msg;b.onclick=()=>preview('提交快照 · '+x.msg,x.content);let l=document.createElement('div');l.textContent='版本 '+(s.commits.length-j)+'　'+['main','projects'].filter(t=>s[t]===x.content).join(' · ');d.append(b,l);$('history').append(d)})
+ preview('工作区',s.work);save()
+}
+function next(msg){s.out.push(msg);s.i++;if(s.i===1)s.draft='# 你好，我是小林\n\n我在学习化工和编程，最近对'+interests[s.track||'battery'][0]+'感兴趣。';if(s.i===6)s.draft=s.work+'\n\n## 最近的项目\n\n'+interests[s.track||'battery'][1];draw()}
+$('cmd').onsubmit=e=>{
+ e.preventDefault();let v=$('line').value.trim(),i=s.i,commit=[4,8].includes(i),m=v.match(/^git commit -m (["'])(.+)\1$/)
+ if(!steps[i]?.[2])return
+ if(commit?(!m||!m[2].trim()):v.replace(/\s+/g,' ')!==steps[i][2])return put('feedback',commit?'请用英文引号包住非空提交说明。':'本关只模拟上面这条命令，请核对拼写、空格和大小写。')
+ s.out.push('$ '+v)
+ if(i===0)s.branch='main'
+ if(i===3||i===7)s.index=s.work
+ if(commit){s[s.branch]=s.index;s.commits.push({msg:m[2],content:s.index})}
+ if(i===5){s.projects=s.main;s.branch='projects'}
+ if(i===9){s.branch='main';s.work=s.index=s.main}
+ if(i===10)s.work=s.index=s.main=s.projects
+ next(['已初始化 main 分支','','未跟踪的文件 README.md','已暂存 README.md','已提交到 main','已切换到新分支 projects','','已暂存项目介绍','已提交到 projects','已切回 main','快进合并完成'][i])
+}
+$('edit').oninput=()=>{s.draft=$('edit').value;save()}
+$('apply').onclick=()=>{let v=$('edit').value.trim();if(!v||v===s.work)return put('editTip','请先写一点新内容。');s.work=v;next('已修改 README.md')}
+$('fill').onclick=()=>{$('line').value=steps[s.i][2];$('line').focus()}
+$('working').onclick=()=>preview('工作区',s.work);$('stage').onclick=()=>preview('暂存区',s.index);$('head').onclick=()=>preview('最新提交',s[s.branch])
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s.main+'\n'],{type:'text/markdown;charset=utf-8'}));a.download='README.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('restart').onclick=()=>{if(confirm('清空当前练习并重新开始？')){let t=s.track;s=fresh();s.track=t;draw()}}
+draw()
+</script></html>
